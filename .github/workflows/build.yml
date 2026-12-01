@@ -1,0 +1,25 @@
+name: Build Geode Mod
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build build-essential git
+
+      - name: Clone Geode SDK
+        run: |
+          git clone --recursive https://github.com/geode-sdk/geode.git $GITHUB_WORKSPACE/geode-sdk
+
+      - name: Configure and Build
+        env:
+          GEODE_SDK: ${{ github.workspace }}/geode-sdk
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
