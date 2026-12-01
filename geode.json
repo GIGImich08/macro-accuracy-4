@@ -1,0 +1,16 @@
+{
+  "geode": "v3.0.0",
+  "version": "1.0.0",
+  "id": "tuonome.macro-accuracy",
+  "name": "Macro Accuracy",
+  "developer": "TuoNome",
+  "description": "Calcola l'accuracy dei tuoi click reali durante la riproduzione di una macro senza alterare il gameplay.",
+  "settings": {
+    "enabled": {
+      "name": "Attiva Macro Accuracy",
+      "description": "Attiva o disattiva la mod",
+      "type": "bool",
+      "default": false
+    }
+  }
+}
